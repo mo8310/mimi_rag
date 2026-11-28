@@ -3,6 +3,7 @@ from urllib import request
 from fastapi import FastAPI, APIRouter, Depends, UploadFile, File, status, Request
 from fastapi.responses import JSONResponse
 import aiofiles
+from bson.objectid import ObjectId
 import os
 from controllers.processController import ProcessController
 from helpers.config import get_settings, Settings
@@ -26,7 +27,7 @@ data_router = APIRouter(
 async def upload_data(request: Request, project_id: str, file: UploadFile = File(...), 
                                        app_settings=Depends(get_settings)):
     
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client= request.app.db_client
     )
     
@@ -68,7 +69,7 @@ async def process_endpoint(request: Request, project_id: str, process_request: P
     overlap_size = process_request.overlap_size
     do_reset = process_request.do_reset
     
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client= request.app.db_client 
     )
     
@@ -101,17 +102,17 @@ async def process_endpoint(request: Request, project_id: str, process_request: P
             chunk_text=chunk.page_content,
             chunk_metadata=chunk.metadata,
             chunk_order=i+1,
-            chunk_project_id= project_id, 
+            chunk_project_id=ObjectId(project.id), 
             
         ) 
         for i, chunk in enumerate(file_chunks)
         
     ]
-    chunk_model = ChunkModel(db_client=request.app.db_client)
+    chunk_model = await ChunkModel.create_instance(db_client=request.app.db_client)
     
     
     if do_reset ==1:
-        _ = await chunk_model.delete_chunks_by_project_id(project_id=project_id)
+        _ = await chunk_model.delete_chunks_by_project_id(project_id=ObjectId(project.id))
         
         
     no_records = await chunk_model.insert_many_chunks(chunks=file_chunks_records)

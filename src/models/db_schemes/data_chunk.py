@@ -12,6 +12,14 @@ class DataChunk(BaseModel):
     chunk_project_id: ObjectId
     
     class Config:
-        allow_population_by_field_name = True
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
+
+    @classmethod
+    def get_indexes(cls):
+        return [
+            {
+                "key": [("chunk_project_id", 1), ("chunk_order", 1)],
+                "unique": True,
+                "name": "unique_chunk_order_per_project_index",
+            }
+        ]
