@@ -1,4 +1,11 @@
 $kind: http-request
-url: ""
-method: GET
+url: '{{api}}/api/v1/data/upload/1'
+method: POST
 order: 1790949226800
+body:
+  type: formdata
+  content:
+    - key: file
+      type: file
+      src: 'C:/Users/user/Desktop/wiki.txt'
+      description: 'Upload a file to the RAG app'
