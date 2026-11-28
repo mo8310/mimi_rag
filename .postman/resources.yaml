@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: e09aab42-9c41-4889-862a-9fd8c29aee5e
+
+localResources:
+  collections:
+    - ../src/assets/mini-rag-app
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../src/assets/mini-rag-app: 57234648-49811548-a96d-479f-a00d-81d20dc93e94

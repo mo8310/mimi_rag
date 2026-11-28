@@ -3,9 +3,9 @@ services:
     image: mongo:8.0
     container_name: mongodb
     ports:
-      - "27007:27017"
+      - "27017:27017"
     volumes:
-      - ./mongodb:/data/db
+      - mongodb_data:/data/db
     networks:
       - backend
 
@@ -14,3 +14,6 @@ services:
 
 networks:
   backend:
+
+volumes:
+  mongodb_data:

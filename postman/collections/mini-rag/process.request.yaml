@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{api}}/api/v1/data/process/1"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \   \"file_id\": \"102997f8b00b4ee0a695daa07432d2cd_wiki.txt\",\r
+
+    \r
+
+    \   \"chunk_size\":400,\r
+
+    \r
+
+    \   \"overlap_size\": 20,\r
+
+    \r
+
+    \   \"do_reset\": 1\r
+
+    \r
+
+    \r
+
+    \r
+
+    }"
+order: 1450823904596835

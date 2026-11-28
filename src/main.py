@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 
 from helpers.config import get_settings
 from routes import base, data
@@ -11,13 +11,13 @@ from routes import base, data
 async def lifespan(app: FastAPI):
     settings = get_settings()
 
-    app.mongodb_conn = AsyncIOMotorClient(settings.MONGODB_URI)
+    app.mongodb_conn = AsyncMongoClient(settings.MONGODB_URI)
     app.db_client = app.mongodb_conn[settings.MONGODB_DATABASE]
 
     try:
         yield
     finally:
-        app.mongodb_conn.close()
+        await app.mongodb_conn.close()
 
 
 app = FastAPI(lifespan=lifespan)
