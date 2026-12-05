@@ -120,12 +120,32 @@ async def process_endpoint(
         project_id=project_id
     )
 
+    asset_model = await AssetModel.create_instance(
+        db_client=request.app.db_client
+    )
+
+    
     project_object_id = ObjectId(str(project.id))
 
     # Get requested file or all project files
     if process_request.file_id and process_request.file_id != "string":
 
-        project_file_ids = [process_request.file_id]
+        asset_record = await asset_model.get_asset_record(
+            asset_project_id=project_object_id,
+            asset_name=process_request.file_id
+        )
+        
+        if not asset_record:
+            return JSONResponse(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                content={
+                    "Signal": ResponseSignal.FILE_ID_ERROR.value,
+                    "Error": f"File not found: {process_request.file_id}"
+                }
+            )
+            
+            
+        project_file_ids = {asset_record.id: asset_record.asset_name}
 
     else:
 
@@ -138,10 +158,10 @@ async def process_endpoint(
             asset_type=AssetTypeEnum.FILE.value
         )
 
-        project_file_ids = [
-            record["asset_name"]
+        project_file_ids = {
+            record.id: record.asset_name
             for record in (project_files or [])
-        ]
+        }
 
     if not project_file_ids:
         return JSONResponse(
@@ -171,7 +191,7 @@ async def process_endpoint(
     # One sequence for all files in this processing request
     global_chunk_order = 1
 
-    for file_id in project_file_ids:
+    for asset_id, file_id in project_file_ids.items():
 
         try:
             file_chunks = process_controller.process_file_content(
@@ -230,7 +250,8 @@ async def process_endpoint(
                     chunk_text=chunk.page_content,
                     chunk_metadata=chunk.metadata,
                     chunk_order=global_chunk_order,
-                    chunk_project_id=project_object_id
+                    chunk_project_id=project_object_id,
+                    chunk_asset_id=asset_id
                 )
             )
 

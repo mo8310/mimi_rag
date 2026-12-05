@@ -9,3 +9,4 @@ class ResponseSignal(Enum):
     PROCESSING_SUCCESS = "File processing completed successfully"
     PROCESSING_FAILED = "File processing failed"
     NO_FILES_ERROR = "No files found"
+    FILE_ID_ERROR = "no file founded with this id"
