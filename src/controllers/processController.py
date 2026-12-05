@@ -27,7 +27,10 @@ class ProcessController(BaseController):
                 file_path = os.path.join(self.project_path, file_id)
             else:
                 raise FileNotFoundError(f"File not found: {file_id}")
-
+        
+        if not os.path.exists(file_path):
+            return None
+        
         file_ext = self.get_file_extension(file_id=file_id)
         
         if file_ext == ProcessingEnum.PDF.value:

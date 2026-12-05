@@ -18,6 +18,12 @@ $ conda create -n mini-rag python=3.8
 $ conda activate mini-rag
 ```
 
+### (Optional) Setup you command line interface for better readability
+
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
+```
+
 ## Installation
 
 ### Install the required packages
@@ -34,17 +40,28 @@ $ cp .env.example .env
 
 Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
 
-## Run the FastAPI server
+## Run Docker Compose Services
+
 ```bash
-$ cd src
-$ pip install -r requirements.txt
+$ cd docker
+$ cp .env.example .env
+```
+
+- update `.env` with your credentials
+
+
+
+```bash
+$ cd docker
+$ sudo docker compose up -d
+```
+
+## Run the FastAPI server
+
+```bash
 $ uvicorn main:app --reload --host 0.0.0.0 --port 5000
 ```
 
-The welcome endpoint is `http://127.0.0.1:5000/api/v1/`. Import the Postman collection from `src/assets/mini-rag-app.postman_collection.json` after starting the server.
-
 ## POSTMAN Collection
 
-Download the POSTMAN collection from /assets/mini-rag-app.postman_collection.json
-
-
+Download the POSTMAN collection from [/assets/mini-rag-app.postman_collection.json](/assets/mini-rag-app.postman_collection.json)

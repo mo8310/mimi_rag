@@ -8,3 +8,4 @@ class ResponseSignal(Enum):
     FILE_VALIDATION_SUCCESS = "File is valid"
     PROCESSING_SUCCESS = "File processing completed successfully"
     PROCESSING_FAILED = "File processing failed"
+    NO_FILES_ERROR = "No files found"
